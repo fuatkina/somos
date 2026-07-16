@@ -7,42 +7,54 @@
 <title>SOMOS · Toplumsal Hareketler Panosu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,340;0,9..144,440;0,9..144,560;0,9..144,650;0,9..144,760;1,9..144,440;1,9..144,560&family=Figtree:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#F3F3EF;
+  --paper:#EDF1EC;
+  --paper-2:#E2E9E1;
   --panel:#FFFFFF;
-  --panel-2:#FAFAF7;
-  --ink:#1B1E22;
-  --ink-2:#565B63;
-  --ink-3:#878C93;
-  --line:#DEDDD5;
-  --line-2:#ECEBE4;
-  --petrol:#12595E;
-  --petrol-d:#0A3B3E;
-  --petrol-l:#E3ECEA;
-  --ochre:#A9761F;
-  --ochre-l:#F1E6D2;
+  --panel-2:#FAF9F2;
+  --ink:#1A1D1B;
+  --ink-2:#565B52;
+  --ink-3:#8A8F82;
+  --line:#D7DED3;
+  --line-2:#E5EAE1;
+  --petrol:#0E5C55;
+  --petrol-d:#073531;
+  --petrol-l:#E1EEEA;
+  --ochre:#C17A1E;
+  --ochre-l:#F6E7CB;
+  --rose:#A23A6D;
+  --rose-l:#F4E1EC;
+  --indigo:#3C4C8C;
+  --indigo-l:#E5E7F5;
   --danger:#8A3B2E;
-  --s0:#EDF2F1; --s1:#C7DBD8; --s2:#8FB9B4; --s3:#579791; --s4:#2C736E; --s5:#12595E; --s6:#083E3C;
-  --shadow:0 1px 2px rgba(20,25,30,.05),0 8px 24px rgba(20,25,30,.05);
-  --r:10px;
-  --serif:'Spectral',Georgia,serif;
-  --sans:'Inter',system-ui,-apple-system,sans-serif;
+  --spectrum:linear-gradient(90deg,var(--petrol) 0%,var(--ochre) 34%,var(--rose) 67%,var(--indigo) 100%);
+  --s0:#EEF2ED; --s1:#C4DBD5; --s2:#8CBAAF; --s3:#529485; --s4:#276F60; --s5:#0E5C55; --s6:#073531;
+  --shadow:0 1px 2px rgba(20,25,20,.06),0 10px 28px rgba(20,25,20,.07);
+  --shadow-lift:0 3px 10px rgba(20,25,20,.08),0 18px 40px rgba(20,25,20,.10);
+  --r:12px;
+  --serif:'Fraunces',Georgia,serif;
+  --sans:'Figtree',system-ui,-apple-system,sans-serif;
   --mono:'IBM Plex Mono',ui-monospace,monospace;
 }
-html[lang="ar"]{ --sans:'Noto Sans Arabic','Inter',system-ui,sans-serif; --serif:'Noto Sans Arabic','Spectral',serif; }
+html[lang="ar"]{ --sans:'Noto Sans Arabic','Figtree',system-ui,sans-serif; --serif:'Noto Sans Arabic','Fraunces',serif; }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{
-  background:var(--paper);color:var(--ink);
+  background:
+    radial-gradient(1100px 480px at 100% -8%, rgba(162,58,109,.05), transparent 60%),
+    radial-gradient(900px 420px at -6% 12%, rgba(14,92,85,.07), transparent 55%),
+    var(--paper);
+  color:var(--ink);
   font-family:var(--sans);font-size:14px;line-height:1.5;
   -webkit-font-smoothing:antialiased;
   font-variant-numeric:tabular-nums;
 }
-h1,h2,h3,h4{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.01em}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.012em;font-optical-sizing:auto}
+h1{font-weight:650}
 button{font-family:inherit;cursor:pointer}
-a{color:var(--petrol);text-underline-offset:2px}
+a{color:var(--petrol);text-underline-offset:3px;text-decoration-thickness:1.5px}
 .mono{font-family:var(--mono)}
 .num{font-variant-numeric:tabular-nums}
 
@@ -53,17 +65,17 @@ a{color:var(--petrol);text-underline-offset:2px}
   display:flex;align-items:center;gap:18px;
   padding:0 20px;height:60px;
 }
-.masthead::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;
-  background:linear-gradient(90deg,var(--petrol) 0%,var(--ochre) 52%,#B4478E 100%);}
+.masthead::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+  background:var(--spectrum);}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
 .brand .mark{
-  width:34px;height:34px;flex:0 0 auto;border-radius:7px;
-  background:linear-gradient(135deg,var(--petrol-d),var(--petrol) 58%,#17766F);color:#fff;
-  display:grid;place-items:center;box-shadow:0 1px 2px rgba(8,40,40,.28);
-  font-family:var(--serif);font-weight:700;font-size:17px;
+  width:36px;height:36px;flex:0 0 auto;border-radius:9px;
+  background:linear-gradient(150deg,var(--petrol-d) 0%,var(--petrol) 55%,var(--rose) 130%);color:#fff;
+  display:grid;place-items:center;box-shadow:0 2px 6px rgba(8,40,40,.32);
+  font-family:var(--serif);font-weight:700;font-style:italic;font-size:18px;
 }
 .brand .wm{display:flex;flex-direction:column;line-height:1.15;min-width:0}
-.brand .wm .t1{font-family:var(--serif);font-weight:700;font-size:17px;color:var(--petrol-d);letter-spacing:.02em}
+.brand .wm .t1{font-family:var(--serif);font-weight:700;font-size:18px;color:var(--petrol-d);letter-spacing:.01em}
 .brand .wm .t2{font-size:11px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .spacer{flex:1 1 auto}
 .langseg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel-2)}
@@ -88,10 +100,11 @@ a{color:var(--petrol);text-underline-offset:2px}
 /* ---------- Rail filters ---------- */
 .rail h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);font-family:var(--sans);font-weight:700;margin-bottom:6px}
 .summary{
-  background:var(--panel-2);border:1px solid var(--line);border-inline-start:3px solid var(--petrol);
+  background:linear-gradient(165deg,var(--panel-2) 0%,var(--petrol-l) 130%);
+  border:1px solid var(--line);border-inline-start:3px solid var(--petrol);
   border-radius:var(--r);padding:12px 14px;margin-bottom:18px;
 }
-.summary .big{font-family:var(--serif);font-size:30px;font-weight:700;line-height:1;color:var(--petrol-d)}
+.summary .big{font-family:var(--serif);font-size:31px;font-weight:650;font-style:italic;line-height:1;color:var(--petrol-d)}
 .summary .lab{font-size:11.5px;color:var(--ink-2);margin-top:4px}
 .summary .sub{font-size:11px;color:var(--ink-3);margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
 .fgroup{margin-bottom:16px;border-top:1px solid var(--line-2);padding-top:14px}
@@ -132,19 +145,20 @@ a{color:var(--petrol);text-underline-offset:2px}
   color:var(--ink-2);border-bottom:2px solid transparent;margin-bottom:-1px;
 }
 .tab:hover{color:var(--ink)}
-.tab.active{color:var(--petrol-d);border-bottom-color:var(--ochre)}
+.tab.active{color:var(--petrol-d);border-bottom:2.5px solid transparent;border-image:var(--spectrum) 1}
 .tab:focus-visible{outline:2px solid var(--ochre);outline-offset:-4px;border-radius:4px}
 
 .view{display:none}
 .view.active{display:block;animation:fade .28s ease}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 
-.viewhead{margin-bottom:16px}
-.viewhead h1{font-size:22px;color:var(--petrol-d)}
+.viewhead{margin-bottom:16px;position:relative;padding-inline-start:14px}
+.viewhead::before{content:"";position:absolute;inset-inline-start:0;top:3px;bottom:3px;width:4px;border-radius:3px;background:var(--spectrum)}
+.viewhead h1{font-size:23px;color:var(--petrol-d);font-style:italic;font-weight:560}
 .viewhead p{margin:6px 0 0;color:var(--ink-2);font-size:13px;max-width:70ch}
 
 /* ---------- Cards ---------- */
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);transition:box-shadow .2s}
 .card .chead{padding:14px 16px 0}
 .card .chead h3{font-size:15px}
 .card .chead .csub{font-size:11.5px;color:var(--ink-3);margin-top:3px}
@@ -194,35 +208,35 @@ html[dir="rtl"] .sel{background-position:left 10px center;padding:9px 12px 9px 3
 .barchart{padding:16px}
 .barchart .btitle{font-size:14px;font-family:var(--serif);font-weight:600;margin-bottom:2px}
 .barchart .bsub{font-size:11px;color:var(--ink-3);margin-bottom:14px}
-.brow{display:grid;grid-template-columns:130px 1fr 62px;align-items:center;gap:10px;margin-bottom:7px}
+.brow{display:grid;grid-template-columns:130px 1fr 92px;align-items:center;gap:10px;margin-bottom:7px}
 .brow .blab{font-size:12px;color:var(--ink);display:flex;align-items:center;justify-content:flex-end;gap:6px;min-width:0}
 .brow .blab .btxt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .brow .blab .bdot{width:8px;height:8px;border-radius:2.5px;flex:0 0 auto}
 .btrack{background:var(--line-2);border-radius:4px;height:17px;overflow:hidden;position:relative}
 .bfill{height:100%;background:var(--petrol);border-radius:4px;transition:width .5s cubic-bezier(.4,0,.2,1)}
 .brow.none .bfill{background:var(--ink-3)}
-.brow .bval{font-size:11.5px;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.brow .bval{font-size:11.5px;font-variant-numeric:tabular-nums;color:var(--ink-2);white-space:nowrap;text-align:end}
 .brow .bval b{color:var(--ink);font-weight:600}
 .brow:hover .bfill{filter:brightness(.93) saturate(1.05)}
 
 /* ---------- Heatmap ---------- */
 .heatscroll{overflow:auto;padding:8px 4px 4px}
-table.heat{border-collapse:separate;border-spacing:0;margin:0 auto}
+table.heat{border-collapse:separate;border-spacing:0;margin:0}
 table.heat th,table.heat td{padding:0}
 table.heat .corner{background:transparent}
 table.heat .colh{
-  font-size:11px;font-weight:600;color:var(--ink-2);vertical-align:bottom;text-align:center;
-  height:96px;white-space:nowrap;
+  font-size:12px;font-weight:600;color:var(--ink-2);vertical-align:bottom;text-align:center;
+  height:108px;white-space:nowrap;padding-bottom:9px;
 }
-table.heat .colh div{transform:rotate(-52deg);transform-origin:center;width:20px;margin:0 auto;overflow:visible}
+table.heat .colh div{transform:rotate(-52deg);transform-origin:center;width:22px;margin:0 auto;overflow:visible}
 html[dir="rtl"] table.heat .colh div{transform:rotate(52deg)}
-table.heat .rowh{font-size:12px;color:var(--ink);text-align:end;padding-inline-end:10px;white-space:nowrap;font-weight:500}
+table.heat .rowh{font-size:13px;color:var(--ink);text-align:end;padding-inline-end:12px;white-space:nowrap;font-weight:500}
 table.heat td.cell{
-  width:46px;height:34px;text-align:center;font-size:11.5px;font-variant-numeric:tabular-nums;
-  border:1px solid #fff;border-radius:3px;color:var(--ink);position:relative;
+  width:56px;height:40px;text-align:center;font-size:12.5px;font-variant-numeric:tabular-nums;
+  border:1px solid #fff;border-radius:4px;color:var(--ink);position:relative;
 }
 table.heat td.cell.z{color:var(--ink-3);opacity:.55}
-table.heat .toth,table.heat td.tot{font-size:11px;font-weight:700;color:var(--ink-2);text-align:center;padding:4px 8px;background:var(--panel-2)}
+table.heat .toth,table.heat td.tot{font-size:11.5px;font-weight:700;color:var(--ink-2);text-align:center;padding:5px 9px;background:var(--panel-2)}
 .heatnote{font-size:11.5px;color:var(--ink-3);margin-top:12px;padding:0 4px}
 
 /* ---------- Tooltip ---------- */
@@ -236,21 +250,36 @@ table.heat .toth,table.heat td.tot{font-size:11px;font-weight:700;color:var(--in
 .tt .ttr b{color:#fff;font-variant-numeric:tabular-nums}
 
 /* ---------- About ---------- */
-.about{max-width:820px}
-.about .lead{font-family:var(--serif);font-size:17px;line-height:1.6;color:var(--ink);margin:0 0 20px}
-.about h2{font-size:17px;margin:26px 0 10px}
-.about p{margin:0 0 12px;color:var(--ink);font-size:13.5px;line-height:1.65}
+.about{max-width:800px}
+.about .kicker{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--rose);font-weight:700;margin:0 0 10px}
+.about .lead{font-family:var(--serif);font-size:18.5px;font-weight:440;font-style:italic;line-height:1.55;color:var(--petrol-d);margin:0 0 22px;padding-bottom:16px;border-bottom:1px solid var(--line-2)}
+.about h2{font-size:16.5px;margin:30px 0 11px;display:flex;align-items:center;gap:9px;color:var(--ink);letter-spacing:-.005em}
+.about h2::before{content:"";width:9px;height:9px;border-radius:2.5px;background:var(--spectrum);flex:0 0 auto}
+.about p{margin:0 0 12px;color:var(--ink);font-size:13.5px;line-height:1.7}
+.about p em{color:var(--petrol-d);font-style:italic}
+.refs{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;line-height:1.7;color:var(--ink-2)}
+.refs .rl{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-3);font-weight:700;margin-bottom:9px}
+.refs ol{margin:0;padding-inline-start:19px}
+.refs li{margin-bottom:7px}
 .about ul{margin:0 0 12px;padding-inline-start:20px;color:var(--ink);font-size:13.5px;line-height:1.6}
 .about li{margin-bottom:5px}
 .cite{
-  background:var(--panel);border:1px solid var(--line);border-inline-start:3px solid var(--ochre);
+  background:linear-gradient(180deg,var(--panel) 0%,var(--rose-l) 220%);
+  border:1px solid var(--line);border-inline-start:3px solid var(--rose);
   border-radius:8px;padding:16px 18px;font-size:12.5px;line-height:1.65;color:var(--ink);
 }
-.cite .cl{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-3);font-weight:700;margin-bottom:8px}
+.cite .cl{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--rose);font-weight:700;margin-bottom:8px}
 .cite code{font-family:var(--mono);font-size:11.5px}
 .statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:16px 0 8px}
-.statc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px}
-.statc .sv{font-family:var(--serif);font-size:24px;font-weight:700;color:var(--petrol-d);line-height:1}
+.statc{
+  background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:14px 14px 13px;
+  border-top:3px solid var(--petrol);box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s;
+}
+.statc:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift)}
+.statc:nth-child(4n+2){border-top-color:var(--ochre)}
+.statc:nth-child(4n+3){border-top-color:var(--rose)}
+.statc:nth-child(4n+4){border-top-color:var(--indigo)}
+.statc .sv{font-family:var(--serif);font-size:25px;font-weight:700;font-style:italic;color:var(--petrol-d);line-height:1}
 .statc .sl{font-size:11.5px;color:var(--ink-2);margin-top:5px}
 
 .footnote{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink-3);line-height:1.6}
@@ -269,7 +298,7 @@ table.heat .toth,table.heat td.tot{font-size:11px;font-weight:700;color:var(--in
 @media(max-width:520px){
   .masthead{padding:0 12px;gap:10px}
   .main{padding:16px 12px 50px}
-  .brow{grid-template-columns:96px 1fr 54px}
+  .brow{grid-template-columns:96px 1fr 80px}
 }
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -1110,57 +1139,99 @@ function setLang(l){
    About page
    ============================================================ */
 const ABOUT={
-  tr:`<p class="lead">SOMOS, Türkiye’de Twitter/X üzerinde etkin 12.753 toplumsal hareket örgütünü (THÖ) kapsayan, hesaplamalı yöntemlerle kurulmuş büyük ölçekli bir envanterdir. Bu pano, veriyi Hareket ve Eylem Araştırmaları Kolektifi (Her-Eylem) için erişilebilir ve keşfedilebilir kılar.</p>
-  <h2>Veri hakkında</h2>
-  <p>Her satır bir örgüte karşılık gelir. Örgütler beş boyutta nitelenir: örgütsel biçim, ideoloji, hareket kapsamı, eşitsizlik ekseni ve coğrafi konum. İdeoloji sınıflaması Tanıl Bora’nın <em>Cereyanlar</em> çerçevesinden esinlenir; eşitsizlik eksenleri Walby’nin (2007) sınıf, etnisite, toplumsal cinsiyet ve ulus ayrımına dayanır. Etiketler örgütlerin kamusal profillerinden çıkarılmıştır ve iç inanç ya da üyelikten çok çevrimiçi olarak sunulan ideolojik yönelimi ölçer.</p>
+  tr:`<p class="kicker">Bu internet sayfası, Hareket ve Eylem Araştırmaları Kolektifi (Her-Eylem) tarafından SOMOS (Toplumsal Hareketler ve Örgütlü Mücadele) veri seti kullanılarak hazırlanmıştır.</p>
+  <p class="lead">SOMOS, Türkiye'de Twitter/X üzerinde etkin 12.753 toplumsal hareket örgütünü (THÖ) kapsayan, teorik bir yaklaşıma dayanan ve hesaplamalı yöntemlerle oluşturulmuş geniş çaplı bir veri setidir. Twitter platformu üzerindeki engellemeleri ve yasaklamaları aşmak için veri farklı zamanlarda defalarca toplanmış, tekrarlanan hesaplar elenerek verinin doğruluğu artırılmıştır. Anahtar kelime taramasına dayanan klasik yaklaşımların aksine SOMOS, Türkiye toplumsal hareket evrenini örgütlü aktörlere odaklanarak ve bütünsel bir yaklaşımla inşa eder. Uç uca eklenmiş ve titizlikle doğrulanmış büyük dil modeli (LLM) filtreleriyle tespit edilen toplumsal hareket örgütleri, tümüyle anonimize edilerek bu platforma taşınmıştır.</p>
+  <h2>Kavramsal çerçeve</h2>
+  <p>SOMOS, toplumsal hareket örgütü kavramını Zald ve Ash'in (1966) öncü çalışmasından ve McCarthy ile Zald'ın (1973) tanımından hareketle işlevselleştirir. Buna göre bir THÖ, tabandan gelen bir girişimle ortaya çıkan, ilkeli bir çerçeveye dayalı taleplerle mevcut otorite yapılarına karşı kamusal iddialar öne süren ve kolektif eylemi zaman içinde sürdüren örgütlü bir oluşumdur.</p>
+  <h2>Veri ve yöntem</h2>
+  <p>SOMOS, Politus projesinin organizatör tespiti iş akışı üzerine inşa edilmiştir. Politus, 2022 yılında Türkiye'de en çok takip edilen 100 hesabın takipçileriyle çalışmalarına başlamış, takipçi ve ağ bağlantılarını haritalandırarak yaklaşık 55 milyon kullanıcılık bir aday havuzu oluşturmuştur (Yörük vd. 2025; Kına vd. 2024). Sistematik temizleme adımlarının ardından 6.682.284 benzersiz kullanıcıdan oluşan geniş bir havuz elde edilmiştir. Organizatör elemesinin ardından bu havuzdan 148.033 hesap kalmıştır. SOMOS projesi, tekrarlı biçimde toplanan ve teyit edilen bu veriyi kullanarak nihai veri setini oluşturan 12.753 THÖ'ye ulaşmış ve bu örgütleri ilgili karakteristiklerine göre tasnif etmiştir. SOMOS'un yaptığı sınıflandırmaların neredeyse tamamı, elle etiketlenmiş altın standart verilerle doğrulanmış büyük dil modelleri tarafından gerçekleştirilmiştir.</p>
+  <h2>Değişkenler ve etiketleme</h2>
+  <p>Örgütler beş boyutta nitelendi; örgütsel biçim, ideoloji, hareket kapsamı, eşitsizlik ekseni ve coğrafi konum. Örgütsel biçim modülü hesapları sekiz kategoriye ayırdı (işçi sendikası, meslek örgütü, parti, vakıf, dernek, öğrenci/gençlik örgütü, yurttaş kolektifi, platform/çatı örgüt) ve doğrulama örnekleminde %100 doğruluğa ulaşıldı. İdeoloji sınıflaması Tanıl Bora'nın <em>Cereyanlar</em> kitabında geliştirdiği çerçeveden esinlendi ve %86,2 doğrulukla çalıştırıldı; eşitsizlik eksenleri Sylvia Walby'nin (2007) sınıf, etnisite, toplumsal cinsiyet ve ulus ayrımına dayandı ve %94 doğruluk oranıyla çalıştırıldı. Hareket kapsamı modülü örgütleri programatik, tematik ve tek talepli olmak üzere üç kategoriye ayırdı (%85 doğruluk). Her modülde birincil etikete ek olarak, güçlü bir ikili yapı bulunduğunda ikincil bir etiket de atanabildi. Etiketler tamamen örgütlerin kamusal profillerinden çıkarıldı ve çevrimiçi platformlarda örgütler tarafından yansıtılan ideolojik yönelime dayandı.</p>
   <h2>Harita ve bölgeler</h2>
-  <p>Konum bilgisi il düzeyinde çıkarılmış, ardından 26 İBBS Düzey 2 (NUTS-2) bölgesine toplulaştırılmıştır. Birden çok ilde etkin örgütler her ilgili bölgede sayılır; bu nedenle bölge toplamları örgüt sayısını aşabilir. İdeoloji, örgüt tipi ve eşitsizlik ekseni katmanlarında bölge değeri, ilgili niteliğe sahip örgütlerin o bölgedeki toplam örgüte oranıdır.</p>
+  <p>Konum bilgisi hesap adı ve açıklama alanlarından il ve ilçe düzeyinde çıkarılmış, ardından 26 İBBS Düzey 2 (NUTS-2) bölgesine toplulaştırılmıştır; bu modülün test örneklemi tam doğrulukla değerlendirilmiştir. Birden çok ilde etkin örgütler her ilgili bölgede sayılır; bu nedenle bölge toplamları örgüt sayısını aşabilir. İdeoloji, örgüt tipi ve eşitsizlik ekseni katmanlarında bölge değeri, ilgili niteliğe (birincil ya da ikincil) sahip örgütlerin o bölgedeki toplam örgüte oranıdır.</p>
+  <h2>Dışsal geçerlilik</h2>
+  <p>Veri etiketleme süreçlerinde çok sayıda doğrulama çalışması yapılmış ve modellerin başarımı en üst düzeye çıkarılmış olmasına karşın, SOMOS'un kapsayıcılığı iki bağımsız dış kaynakla da sınanmıştır. İlk sınama, İçişleri Bakanlığı Sivil Toplumla İlişkiler Genel Müdürlüğü'nün (STGM) resmi sendika sicilini temel alır; verisetindeki sendikalar, üyeliği bin ve üzerinde olan 138 büyük sendikanın %78,3'ünü ve bu sendikaların toplam üyeliğinin %96,4'ünü kapsar, Türkiye genelinde sendikalı nüfusun ise %89,1'ini temsil eder. İl düzeyinde sendika yoğunluğu ile resmi kayıtlar arasındaki korelasyon oldukça güçlüdür (Pearson r = 0,932; 81 il). İkinci sınama, verisetindeki 12.753 hesabın tüm tweet geçmişini bir BERT sınıflandırıcısıyla (%82 makro F1) protesto ilişkisi bakımından değerlendirir; örgütlerin %97,09'u en az bir protesto ilişkili tweet paylaşmış, ortanca örgüt ise toplam 243 tweetinin 70'inde protesto ilişkili içerik üretmiştir.</p>
   <h2>Eksik veriler</h2>
-  <p>Veri tabanı, doğası gereği eksik değerler içerir. Örgütlerin yaklaşık %34’ü için güvenilir bir konum çıkarılamamıştır; bu örgütler haritada yer almaz ama dağılım ve çapraz çözümlemelerde bulunur. Örgütlerin %52’si için belirgin bir eşitsizlik ekseni saptanmamıştır ("Eksen yok"). İkincil ideoloji, örgüt tipi ve eksen etiketleri yalnızca güçlü ikili yapıların bulunduğu durumlarda atanmıştır.</p>
-  <h2>Kolektif</h2>
-  <p>Bu pano, Hareket ve Eylem Araştırmaları Kolektifi (Her-Eylem) tarafından hazırlanmıştır.</p>`,
-  en:`<p class="lead">SOMOS is a large-scale, computationally constructed inventory of 12,753 social movement organizations (SMOs) active on Turkish Twitter/X. This dashboard makes the data explorable for the Movement and Action Research Collective (Her-Eylem).</p>
-  <h2>About the data</h2>
-  <p>Each row is one organization. Organizations are characterized across five dimensions: organizational form, ideology, movement scope, inequality axis, and geographic location. The ideology scheme draws on Tanıl Bora’s <em>Cereyanlar</em> framework; the inequality axes follow Walby’s (2007) distinction between class, ethnicity, gender and nation. Labels are inferred from organizations’ public profiles and measure ideological orientation as presented online, rather than internal belief or membership.</p>
+  <p>Veri seti, doğası gereği eksik değerler içerir. Örgütlerin yaklaşık %34'ü (4.332 hesap) için güvenilir bir konum çıkarılamamıştır; bu örgütler haritada yer almaz ama dağılım ve çapraz çözümlemelerde bulunur. Örgütlerin %52'si için belirgin bir eşitsizlik ekseni saptanmamıştır ("Eksen yok"); bu payın bir kısmı meta veriye dayalı sınıflandırmanın sınırlarını yansıtırken bir kısmı da birçok THÖ'nün taleplerini açıkça bir eşitsizlik çerçevesi etrafında kurmadığına işaret eder. İkincil ideoloji, örgüt tipi ve eksen etiketleri yalnızca güçlü ikili yapıların bulunduğu durumlarda atanmıştır.</p>
+  <p>Veri setinin kavramsal çerçevesi, doğrulama sonuçları ve bulguların ayrıntılı dökümü, ilerleyen süreçlerde yayınlanacak akademik makalelerde detaylıca paylaşılacaktır.</p>`,
+  en:`<p class="kicker">This dashboard was produced by the Movement and Action Research Collective (Hareket ve Eylem Araştırmaları Kolektifi, Her-Eylem) using the SOMOS (Social Movements and Organized Struggle) dataset.</p>
+  <p class="lead">SOMOS is a large-scale dataset built on a theoretical approach and computational methods, covering 12,753 social movement organizations (SMOs) active on Turkish Twitter/X. To work around blocks and suspensions on the Twitter platform, the data was collected repeatedly at different points in time, and duplicate accounts were removed to improve accuracy. Unlike classic keyword-search approaches, SOMOS builds the Turkish social movement universe holistically, by focusing on organized actors. The social movement organizations identified through a chained, carefully validated series of large language model (LLM) filters were fully anonymized before being brought onto this platform.</p>
+  <h2>Conceptual framework</h2>
+  <p>SOMOS operationalizes the concept of the social movement organization through Zald and Ash's (1966) foundational work and McCarthy and Zald's (1973) definition. An SMO is treated as an organized formation that emerges from grassroots initiative, articulates public claims against prevailing authority structures through demands grounded in a principled framework, and sustains collective action over time.</p>
+  <h2>Data and method</h2>
+  <p>SOMOS is built on the organizer-detection workflow of the Politus project. Starting in 2022 from the followers of the 100 most-followed accounts in Turkey, Politus mapped follower and network connections into a candidate pool of roughly 55 million users (Yörük et al. 2025; Kına et al. 2024). Systematic cleaning steps then yielded a large corpus of 6,682,284 unique users. After organizer-level filtering, 148,033 accounts remained in this pool. Using this repeatedly collected and verified data, the SOMOS project arrived at the final dataset of 12,753 SMOs and classified them along the relevant characteristics. Nearly all of SOMOS's classifications were carried out by large language models that had themselves been validated against manually labeled, gold-standard data.</p>
+  <h2>Variables and labeling</h2>
+  <p>Organizations were characterized across five dimensions: organizational form, ideology, movement scope, inequality axis, and geographic location. The organizational-type module sorted accounts into eight categories (labor union, professional organization, party, foundation, association, student/youth organization, citizen collective, platform/umbrella) and reached 100% accuracy on the validation sample. The ideology scheme drew on the framework Tanıl Bora develops in <em>Cereyanlar</em> and ran at 86.2% accuracy; the inequality axes followed Sylvia Walby's (2007) distinction between class, ethnicity, gender and nation and ran at 94% accuracy. The movement-scope module classified organizations as programmatic, thematic, or single-demand (85% accuracy). In each module, a secondary label could also be assigned alongside the primary one where a strong dual structure was present. Labels were drawn entirely from organizations' public profiles and reflect the ideological orientation organizations project on online platforms.</p>
   <h2>Map and regions</h2>
-  <p>Location is extracted at the province level and then aggregated into the 26 NUTS-2 statistical regions. Organizations active in several provinces are counted in each relevant region, so regional totals can exceed the number of organizations. On the ideology, organizational-type and inequality-axis layers, a region’s value is the share of organizations holding that attribute among all organizations in the region.</p>
+  <p>Location is extracted from the name and description fields at the province and district level, then aggregated into the 26 NUTS-2 statistical regions; this module's test-sample outputs were fully verified as correct. Organizations active in several provinces are counted in each relevant region, so regional totals can exceed the number of organizations. On the ideology, organizational-type and inequality-axis layers, a region's value is the share of organizations holding that attribute (primary or secondary) among all organizations in the region.</p>
+  <h2>External validation</h2>
+  <p>Although extensive validation work was carried out during the labeling process and model performance was pushed to its maximum, SOMOS's coverage was also tested against two independent external sources. The first check compares its labor unions with the official union registry maintained by Turkey's Ministry of Interior, Directorate General for Relations with Civil Society (STGM): SOMOS captures 78.3% of the 138 large unions (1,000 or more members) and 96.4% of their combined membership, covering 89.1% of the entire unionized population nationwide. Province-level union density correlates strongly with the official registry (Pearson's r = 0.932 across 81 provinces). The second check classified the full tweet histories of all 12,753 accounts for protest relevance using a BERT classifier (82% macro F1): 97.09% of organizations posted at least one protest-relevant tweet, and the median organization posted 70 protest-relevant tweets out of 243 total.</p>
   <h2>Missing data</h2>
-  <p>The database inevitably contains missing values. No reliable location could be extracted for roughly 34% of organizations; these are absent from the map but present in the distribution and cross analyses. About 52% of organizations have no identifiable inequality axis ("No axis"). Secondary ideology, type and axis labels are assigned only where a strong dual structure is present.</p>
-  <h2>The collective</h2>
-  <p>This dashboard is produced by the Movement and Action Research Collective (Hareket ve Eylem Araştırmaları Kolektifi, Her-Eylem), an independent research community studying social movements with computational and qualitative methods.</p>`,
-  ku:`<p class="lead">SOMOS envanterek mezin e ku bi awayên hesabkirî hatiye avakirin û 12.753 rêxistinên tevgera civakî yên li ser Twitter/X ya Tirkiyeyê kar dikin dihewîne. Ev pano daneyan ji bo Kolektîfa Lêkolînên Tevger û Eylemê (Her-Eylem) vekolbar dike.</p>
-  <h2>Derbarê daneyan</h2>
-  <p>Her rêz nûnertiya rêxistinekê dike. Rêxistin di pênc pîvanan de têne binavkirin: forma rêxistinî, îdeolojî, berfirehiya tevgerê, tewera newekheviyê û cîhê erdnîgarî. Skema îdeolojiyê ji çarçoveya <em>Cereyanlar</em> ya Tanıl Bora tê îlhamê; tewerên newekheviyê li gorî cudahiya Walby (2007) di navbera çîn, etnîsîte, zayenda civakî û neteweyê ne. Etîket ji profîlên giştî yên rêxistinan têne derxistin.</p>
+  <p>The dataset inevitably contains missing values. No reliable location could be extracted for roughly 34% of organizations (4,332 accounts); these are absent from the map but present in the distribution and cross analyses. About 52% of organizations have no identifiable inequality axis ("No axis"): part of this share reflects the limits of metadata-based classification, and part reflects that many SMOs mobilize without explicitly framing their activity around a class, ethnic, gender, or national inequality. Secondary ideology, type and axis labels are assigned only where a strong dual structure is present.</p>
+  <p>The dataset's conceptual framework, validation results, and a detailed account of the findings will be presented in full in forthcoming academic articles.</p>`,
+  ku:`<p class="kicker">Ev pano ji aliyê Kolektîfa Lêkolînên Tevger û Eylemê (Her-Eylem) ve bi karanîna daneheqa SOMOS (Tevgerên Civakî û Têkoşîna Rêxistinî) hatiye amadekirin.</p>
+  <p class="lead">SOMOS daneheqek fireh e ku li ser nêzîkatiyek teorîk û rêbazên hesabkirî hatiye avakirin û 12.753 rêxistinên tevgera civakî (RTC) yên li ser Twitter/X ya Tirkiyeyê çalak dihewîne. Ji bo derbasbûna astengî û qedexeyên platforma Twitter, dane di demên cuda de gelek caran hatiye berhevkirin û hesabên dubare hatine rakirin da ku rastiya daneyê zêde bibe. Berevajî nêzîkatiyên klasîk ên li ser lêgerîna peyvên sereke, SOMOS gerdûna tevgerên civakî yên Tirkiyeyê bi awayekî giştî û bi giranî li ser aktorên rêxistinî ava dike. Rêxistinên tevgera civakî yên bi zincîrek fîltereyên modela ziman a mezin (LLM) ên bi baldarî hatine rastkirin hatine dîtin, berî ku bêne vê platformê bi tevahî anonîm hatine kirin.</p>
+  <h2>Çarçoveya têgehî</h2>
+  <p>SOMOS têgeha rêxistina tevgera civakî li gorî xebata bingehîn a Zald û Ash (1966) û pênaseya McCarthy û Zald (1973) bi kar tîne. RTCyek, teşkîlatek e ku ji înîsiyatîfa hêzên bingehîn derdikeve, bi daxwazên li ser bingehek prensîbî li dijî pergalên desthilatê yên heyî îdiayên gelemperî diyar dike û çalakiya kolektîf di dema demê de didomîne.</p>
+  <h2>Dane û rêbaz</h2>
+  <p>SOMOS li ser bingeha rêbaza tespîtkirina organîzatoran a projeya Politus hatiye avakirin. Di sala 2022an de, Politus bi şopînerên 100 hesabên herî bişopandin ên Tirkiyeyê dest bi xebatê kir, girêdanên şopîner û tor nexşandin û berhevokek qasî 55 mîlyon bikarhêner çêkir (Yörük hwd. 2025; Kına hwd. 2024). Paşê gavên paqijkirinê yên sîstematîk korpusek mezin a ji 6.682.284 bikarhênerên yekta çêkirin. Piştî fîltera organîzatoran, 148.033 hesab di vê berhevokê de man. Bi karanîna vê daneya ku bi awayekî dubarekirî hatiye berhevkirin û rastkirin, projeya SOMOS gihîşt daneheqa dawî ya 12.753 RTCyan û ev rêxistin li gorî taybetmendiyên têkildar dabeş kirin. Hema hema hemû dabeşkirinên SOMOS ji aliyê modelên ziman ên mezin ve hatine kirin, ku bi xwe li gorî daneyên standarda zêrîn ên bi dest hatine etîketkirin hatine rastkirin.</p>
+  <h2>Guherbar û etîketkirin</h2>
+  <p>Rêxistin di pênc pîvanan de hatin binavkirin; forma rêxistinî, îdeolojî, berfirehiya tevgerê, tewera newekheviyê û cîhê erdnîgarî. Modula forma rêxistinî hesab di heşt kategoriyan de dabeş kirin (sendîkaya kar, rêxistina pîşeyî, partî, weqf, komele, rêxistina xwendekar/ciwanan, kolektîfa welatiyan, platform/sîwan) û di nimûneya rastkirinê de gihîşt %100 rastî. Skema îdeolojiyê ji çarçoveya <em>Cereyanlar</em> ya ku Tanıl Bora pêşxistiye tê îlhamgirtin û bi %86,2 rastî hate xebitandin; tewerên newekheviyê li gorî cudahiya Sylvia Walby (2007) di navbera çîn, etnîsîte, zayenda civakî û neteweyê de hate xebitandin û bi %94 rastî hate diyarkirin. Modula berfirehiya tevgerê rêxistin di sê kategoriyan de dabeş kirin, bername-bingeh, mijar-bingeh û daxwaz-yek (%85 rastî). Di her modulê de, li gel etîketa bingehîn, li ku derê pêwendiyek dualî ya xurt hebûya, etîketek duyemîn jî hate dayîn. Etîket bi tevahî ji profîlên giştî yên rêxistinan hatin derxistin û li gorî rengê îdeolojîk ê ku rêxistin li ser platformên serhêl pêşkêş dikin, hatin diyarkirin.</p>
   <h2>Nexşe û herêm</h2>
-  <p>Agahiya cî di asta parêzgehê de tê derxistin û paşê di 26 herêmên statîstîkî yên NUTS-2 de tê kombûn. Rêxistinên ku li gelek parêzgehan çalak in di her herêma têkildar de têne hejmartin, loma dibe ku komên herêmî ji hejmara rêxistinan zêdetir bin.</p>
+  <p>Agahiya cî ji qadên nav û daxuyaniyê di asta parêzgeh û navçeyê de tê derxistin, paşê di 26 herêmên statîstîkî yên NUTS-2 de tê kombûn; encamên vê modulê bi tevahî hatine rastkirin. Rêxistinên ku li gelek parêzgehan çalak in di her herêma têkildar de têne hejmartin, loma dibe ku komên herêmî ji hejmara rêxistinan zêdetir bin.</p>
+  <h2>Rastbûna derveyî</h2>
+  <p>Her çend di pêvajoyên etîketkirina daneyan de gelek xebatên rastkirinê hatin kirin û performansa modelan gihîşt asta bilind jî, kapsandina SOMOS li gorî du çavkaniyên serbixwe yên derveyî jî hate ceribandin. Kontrola yekem, sendîkayên di daneheqê de bi tomara fermî ya Rêveberiya Giştî ya Têkiliyên bi Civaka Sivîl (STGM) a Wezareta Karûbarên Hundir a Tirkiyeyê berhev dike; SOMOS %78,3ê 138 sendîkayên mezin (endamiya 1000 û zêdetir) û %96,4ê endamiya wan a giştî vedihewîne, li seranserê Tirkiyeyê %89,1ê nifûsa sendîkayî tê temsîlkirin. Girêdana di navbera qewareya sendîkayan a asta parêzgehê û tomarên fermî de gelek xurt e (r a Pearson = 0,932; 81 parêzgeh). Kontrola duyem dîroka tweetên hemû 12.753 hesaban bi senifkerek BERT (%82 F1 ya makro) ji aliyê pêwendiya protestoyê ve nirxand; %97,09ê rêxistinan kêmî yek tweeta pêwendîdar bi protestoyê parve kir, rêxistina ortanceyî jî ji 243 tweetên xwe yên giştî di 70an de naveroka pêwendîdar bi protestoyê hilberand.</p>
   <h2>Daneyên kêm</h2>
-  <p>Danegeh bi xwezayî nirxên kêm dihewîne. Ji bo qasî %34 rêxistinan cîhek pêbawer nehat derxistin; ev li ser nexşeyê nînin lê di analîzên belavbûn û xaçparêz de hene. Qasî %52 rêxistinan tewera newekheviyeke diyar tune ("Bê tewer").</p>
-  <h2>Kolektîf</h2>
-  <p>Ev pano ji aliyê Kolektîfa Lêkolînên Tevger û Eylemê (Her-Eylem) ve hatiye amadekirin, civakek lêkolînê ya serbixwe ye ku tevgerên civakî bi rêbazên hesabkirî û kalîtatîf dixwîne.</p>`,
-  ar:`<p class="lead">SOMOS جردٌ واسع النطاق أُنشئ حاسوبياً ويضم 12٬753 منظمة من منظمات الحركات الاجتماعية النشطة على تويتر/إكس في تركيا. تتيح هذه اللوحة استكشاف البيانات لصالح جماعة أبحاث الحركة والفعل (Her-Eylem).</p>
-  <h2>عن البيانات</h2>
-  <p>يمثّل كل صف منظمةً واحدة. تُوصَف المنظمات عبر خمسة أبعاد: الشكل التنظيمي، والأيديولوجيا، ونطاق الحركة، ومحور اللامساواة، والموقع الجغرافي. يستند تصنيف الأيديولوجيا إلى إطار <em>Cereyanlar</em> لتانيل بورا؛ وتتبع محاور اللامساواة تمييز والبي (2007) بين الطبقة والإثنية والنوع الاجتماعي والأمة. تُستنتج التسميات من الملفات العامة للمنظمات وتقيس التوجّه الأيديولوجي كما يُقدَّم عبر الإنترنت.</p>
+  <p>Daneheq bi xwezayî nirxên kêm dihewîne. Ji bo qasî %34 rêxistinan (4.332 hesab) cîhek pêbawer nehat derxistin; ev li ser nexşeyê nînin lê di analîzên belavbûn û xaçparêz de hene. Qasî %52 rêxistinan tewera newekheviyeke diyar tune ("Bê tewer"); beşek ji vê rêjeyê sînorên senifandina li ser bingeha meta-daneyê nîşan dide, beşek jî nîşan dide ku gelek RTC bêyî ku çalakiya xwe bi eşkereyî li dora çarçoveyeke newekheviyê ava bikin tevdigerin. Etîketên îdeolojiya duyemîn, cureyê rêxistinî û tewera duyemîn tenê di rewşên ku pêwendiyek dualî ya xurt hebû de hatin dayîn.</p>
+  <p>Çarçoveya têgehî ya daneheqê, encamên rastkirinê û dabeşa berfireh a encaman, dê di gotarên akademîk ên ku dê di pêvajoyên pêş de bêne weşandin de bi kûrahî bêne parvekirin.</p>`,
+  ar:`<p class="kicker">أُعِدّت هذه اللوحة من قِبل جماعة أبحاث الحركة والفعل (Her-Eylem) باستخدام قاعدة بيانات SOMOS (الحركات الاجتماعية والنضال المنظم).</p>
+  <p class="lead">SOMOS قاعدة بيانات واسعة النطاق قائمة على مقاربة نظرية ومناهج حاسوبية، وتضم 12٬753 منظمة من منظمات الحركات الاجتماعية النشطة على تويتر/إكس في تركيا. وللتغلب على الحظر والإيقافات على منصة تويتر، جُمعت البيانات مراراً في أوقات مختلفة، وحُذفت الحسابات المكررة لرفع دقة البيانات. وخلافاً للمقاربات الكلاسيكية القائمة على البحث بالكلمات المفتاحية، تبني SOMOS مجال الحركة الاجتماعية في تركيا بمقاربة شاملة تركّز على الفاعلين المنظّمين. أما منظمات الحركة الاجتماعية التي جرى تحديدها عبر سلسلة متتالية من مرشّحات نماذج اللغة الكبيرة (LLM) الموثّقة بدقة، فقد نُقلت إلى هذه المنصة بعد إخفاء هويتها بالكامل.</p>
+  <h2>الإطار المفاهيمي</h2>
+  <p>تُفعّل SOMOS مفهوم منظمة الحركة الاجتماعية استناداً إلى عمل زالد وآش (1966) التأسيسي وتعريف مكارثي وزالد (1973). فمنظمة الحركة الاجتماعية تكوينٌ منظّم ينبثق من مبادرة شعبية، ويطرح مطالب عامة قائمة على إطار مبدئي في مواجهة بنى السلطة القائمة، ويحافظ على الفعل الجماعي عبر الزمن.</p>
+  <h2>البيانات والمنهجية</h2>
+  <p>بُنيت SOMOS على مسار الكشف عن المنظّمين الخاص بمشروع Politus. انطلاقاً من متابعي مئة الحسابات الأكثر متابعة في تركيا عام 2022، رسم Politus روابط المتابعة والشبكة ليبني مجموعة مرشحة من نحو 55 مليون مستخدم (يورك وآخرون 2025؛ كينا وآخرون 2024). ثم أنتجت خطوات تنقية منهجية مجمّعاً نصياً كبيراً من 6٬682٬284 مستخدماً فريداً. وبعد تصفية المنظّمين، تبقّى 148٬033 حساباً ضمن هذه المجموعة. وباستخدام هذه البيانات التي جُمعت وتحقّق منها مراراً، توصّل مشروع SOMOS إلى قاعدة البيانات النهائية المؤلفة من 12٬753 منظمة، وصنّفها وفق الخصائص ذات الصلة. وقد أنجزت نماذج اللغة الكبيرة، التي تحقّقت هي نفسها من صحتها مقابل بيانات موسومة يدوياً معيارية، ما يقارب جميع عمليات التصنيف في SOMOS.</p>
+  <h2>المتغيرات والترميز</h2>
+  <p>وُصفت المنظمات عبر خمسة أبعاد: الشكل التنظيمي، والأيديولوجيا، ونطاق الحركة، ومحور اللامساواة، والموقع الجغرافي. صنّفت وحدة الشكل التنظيمي الحسابات ضمن ثماني فئات (نقابة عمالية، منظمة مهنية، حزب، مؤسسة، جمعية، منظمة طلابية/شبابية، تجمع مواطنين، منصة/مظلة) وحققت دقة 100% على عينة التحقق. استند تصنيف الأيديولوجيا إلى الإطار الذي طوّره تانيل بورا في كتابه <em>Cereyanlar</em> وحقق دقة 86.2%؛ واتبعت محاور اللامساواة تمييز سيلفيا والبي (2007) بين الطبقة والإثنية والنوع الاجتماعي والأمة، وحُدِّدت بدقة 94%. صنّفت وحدة نطاق الحركة المنظمات إلى برامجية أو موضوعية أو أحادية المطلب (دقة 85%). وفي كل وحدة، أمكن إسناد تسمية ثانوية إلى جانب التسمية الأساسية حيثما وُجدت بنية مزدوجة قوية. استُنتجت التسميات بالكامل من الملفات العامة للمنظمات وعكست التوجّه الأيديولوجي الذي تعرضه المنظمات على المنصات الإلكترونية.</p>
   <h2>الخريطة والأقاليم</h2>
-  <p>يُستخرج الموقع على مستوى المحافظة ثم يُجمَّع ضمن 26 إقليماً إحصائياً من مستوى NUTS-2. تُحتسَب المنظمات النشطة في عدة محافظات ضمن كل إقليم ذي صلة، لذا قد تتجاوز مجاميع الأقاليم عدد المنظمات.</p>
+  <p>يُستخرج الموقع من حقلي الاسم والوصف على مستوى المحافظة والمديرية، ثم يُجمَّع ضمن 26 إقليماً إحصائياً من مستوى NUTS-2؛ وقد جرى التحقق الكامل من مخرجات هذه الوحدة على عينة الاختبار. تُحتسَب المنظمات النشطة في عدة محافظات ضمن كل إقليم ذي صلة، لذا قد تتجاوز مجاميع الأقاليم عدد المنظمات. وفي طبقات الأيديولوجيا والشكل التنظيمي ومحور اللامساواة، تمثّل قيمة الإقليم نسبة المنظمات الحاملة لتلك السمة (أساسية أو ثانوية) من إجمالي المنظمات في الإقليم.</p>
+  <h2>الصحة الخارجية</h2>
+  <p>على الرغم من إجراء عدد كبير من عمليات التحقق أثناء ترميز البيانات ورفع أداء النماذج إلى أقصى درجة ممكنة، فقد اختُبر شمول SOMOS أيضاً مقابل مصدرين خارجيين مستقلين. يقارن الفحص الأول نقاباتها بالسجل الرسمي الذي تحتفظ به المديرية العامة للعلاقات مع المجتمع المدني (STGM) التابعة لوزارة الداخلية التركية: تغطي SOMOS 78.3% من النقابات الكبرى الـ138 (عضوية 1000 فأكثر) و96.4% من إجمالي عضويتها، وتمثّل 89.1% من مجمل السكان المنقّبين نقابياً في تركيا. ويظهر ارتباط قوي بين كثافة النقابات على مستوى المحافظات والسجل الرسمي (معامل بيرسون r = 0.932 عبر 81 محافظة). أما الفحص الثاني فصنّف كامل سجل التغريدات لجميع الحسابات الـ12٬753 من حيث الصلة بالاحتجاج باستخدام مصنّف BERT (82% F1 الماكرو): نشرت 97.09% من المنظمات تغريدة واحدة على الأقل ذات صلة بالاحتجاج، ونشرت المنظمة الوسيطة 70 تغريدة ذات صلة بالاحتجاج من أصل 243 تغريدة إجمالاً.</p>
   <h2>البيانات المفقودة</h2>
-  <p>تحتوي القاعدة حتماً على قيم مفقودة. تعذّر استخراج موقع موثوق لنحو 34% من المنظمات؛ وهي غائبة عن الخريطة لكنها حاضرة في تحليلات التوزيع والتقاطع. ونحو 52% من المنظمات بلا محور لامساواة واضح ("بلا محور").</p>
-  <h2>الجماعة</h2>
-  <p>أُعِدّت هذه اللوحة من قِبل جماعة أبحاث الحركة والفعل (Her-Eylem)، وهي مجتمع بحثي مستقل يدرس الحركات الاجتماعية بمناهج حاسوبية ونوعية.</p>`
+  <p>تحتوي قاعدة البيانات حتماً على قيم مفقودة. تعذّر استخراج موقع موثوق لنحو 34% من المنظمات (4٬332 حساباً)؛ وهي غائبة عن الخريطة لكنها حاضرة في تحليلات التوزيع والتقاطع. ونحو 52% من المنظمات بلا محور لامساواة واضح ("بلا محور")؛ ويعكس جزء من هذه النسبة حدود التصنيف القائم على البيانات الوصفية، بينما يشير جزء آخر إلى أن كثيراً من المنظمات تتحرك دون أن تؤطر نشاطها صراحةً حول لامساواة طبقية أو إثنية أو جندرية أو قومية. تُسنَد تسميات الأيديولوجيا والشكل التنظيمي والمحور الثانوية فقط حيثما وُجدت بنية مزدوجة قوية.</p>
+  <p>سيُعرض الإطار المفاهيمي لقاعدة البيانات ونتائج التحقق وتفصيل كامل للنتائج بإسهاب في المقالات الأكاديمية التي ستُنشر لاحقاً.</p>`
 };
-const CITE_LABEL={tr:"Veri kaynağı — atıf",en:"Data source — citation",ku:"Çavkaniya daneyan — jêder",ar:"مصدر البيانات — الاستشهاد"};
+const CITE_LABEL={tr:"Veri kaynağı · atıf",en:"Data source · citation",ku:"Çavkaniya daneyan · jêder",ar:"مصدر البيانات · الاستشهاد"};
+const REFS_LABEL={tr:"Kaynakça",en:"References",ku:"Çavkanî",ar:"المراجع"};
 function renderAbout(){
   const host=document.getElementById('aboutHost');
   const stats=[
     {v:'12.753',l:{tr:'toplumsal hareket örgütü',en:'social movement organizations',ku:'rêxistinên tevgera civakî',ar:'منظمة حركة اجتماعية'}},
     {v:'26',l:{tr:'İBBS Düzey 2 bölgesi',en:'NUTS-2 regions',ku:'herêmên NUTS-2',ar:'إقليم NUTS-2'}},
     {v:'14',l:{tr:'ideoloji kategorisi',en:'ideology categories',ku:'kategoriyên îdeolojiyê',ar:'فئة أيديولوجية'}},
-    {v:'8',l:{tr:'örgüt tipi',en:'organizational types',ku:'cureyên rêxistinê',ar:'نوع تنظيمي'}}
+    {v:'8',l:{tr:'örgüt tipi',en:'organizational types',ku:'cureyên rêxistinê',ar:'نوع تنظيمي'}},
+    {v:'%89,1',l:{tr:'sendikalı nüfus kapsamı (STGM)',en:'unionized-population coverage (STGM)',ku:'kapsandina nifûsa sendîkayî (STGM)',ar:'تغطية السكان النقابيين (STGM)'}},
+    {v:'r = 0,932',l:{tr:'il düzeyi sendika yoğunluğu korelasyonu',en:'province-level union-density correlation',ku:'têkiliya qewareya sendîkayan a parêzgehê',ar:'ارتباط كثافة النقابات على مستوى المحافظات'}},
+    {v:'%97,09',l:{tr:'protesto ilişkili içerik üreten örgüt',en:'organizations posting protest-relevant content',ku:'rêxistinên naveroka pêwendîdar bi protestoyê',ar:'منظمات نشرت محتوى ذا صلة بالاحتجاج'}},
+    {v:'%86,2',l:{tr:'ideoloji modülü doğruluğu',en:'ideology-module accuracy',ku:'rastiya modula îdeolojiyê',ar:'دقة وحدة الأيديولوجيا'}}
   ];
   const sg=stats.map(s=>`<div class="statc"><div class="sv">${s.v}</div><div class="sl">${s.l[state.lang]||s.l.tr}</div></div>`).join('');
   const cite=`Kına, Fuat; Akdeniz, Reyta; Ekmen, Helin Yaren; Cebe, Ali; Çukur, Ayşenur; Avran, Rabia; Kosova, Ayşe Merve; Gündüz, Hüsnü Berk; Karataş, Mehmet Ali; Türkoğlu, Alp Ata, 2026, “Social Movements and Organized Struggle Dataset on Turkish Twitter/X”, <a href="https://doi.org/10.7910/DVN/PL1DC5" target="_blank" rel="noopener">https://doi.org/10.7910/DVN/PL1DC5</a>, Harvard Dataverse, V1.`;
+  const AND={tr:'ve',en:'and',ku:'û',ar:'و'};
+  const c=AND[state.lang]||'and';
+  const refItems=[
+    'Bora, T. (2017) <em>Cereyanlar: Türkiye’de Siyasi İdeolojiler</em>. İstanbul: İletişim Yayınları.',
+    `Kına, M. F., Atsızelti, Ş., Nişancı, Z., Yörük, E., Hürriyetoğlu, A., Yardı, M. C., Gürerk, O., Etgü, T., Akbulut, Y., Duruşan, F. ${c} Bacaksızlar Turbic, G. (2024) Validating digital traces with survey data: the use case of religiosity. <em>Companion Publication of the 16th ACM Web Science Conference</em>, 56–59.`,
+    `McCarthy, J. D. ${c} Zald, M. N. (1973) <em>The Trend of Social Movements in America: Professionalization and Resource Mobilization</em>. Morristown, NJ: General Learning Press.`,
+    'Sivil Toplumla İlişkiler Genel Müdürlüğü (STGM) (2025) <em>Sendikalara İlişkin İstatistikler</em>. T.C. İçişleri Bakanlığı.',
+    'Walby, S. (2007) Complexity theory, systems theory, and multiple intersecting social inequalities. <em>Philosophy of the Social Sciences</em> 37(4), 449–470.',
+    `Yörük, E., Atsızelti, Ş., Kına, M. F., Duruşan, F., Gürerk, O., Yardı, M. C., Hürriyetoğlu, A., Mutlu, O., Etgü, T., Koyuncu, M. ${c} Topçu, I. (2025) A computational analysis of ideological positions, emotional stance, and support for presidential candidates in Turkey. <em>The Developing Economies</em> 63(1), 97–125.`,
+    `Zald, M. N. ${c} Ash, R. (1966) Social movement organizations: growth, decay and change. <em>Social Forces</em> 44(3), 327–341.`
+  ];
+  const refs=`<ol>${refItems.map(r=>`<li>${r}</li>`).join('')}</ol>`;
   host.innerHTML=`${ABOUT[state.lang]||ABOUT.tr}
     <div class="statgrid">${sg}</div>
     <div class="cite"><div class="cl">${CITE_LABEL[state.lang]||CITE_LABEL.tr}</div>${cite}</div>
+    <div class="refs"><div class="rl">${REFS_LABEL[state.lang]||REFS_LABEL.tr}</div>${refs}</div>
     <div class="footnote">SOMOS · Hareket ve Eylem Araştırmaları Kolektifi (Her-Eylem) · Politus altyapısı üzerine kurulmuştur.</div>`;
 }
 
