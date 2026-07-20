@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="tr" dir="ltr">
 <head>
@@ -248,10 +249,26 @@ table.heat .toth,table.heat td.tot{font-size:11.5px;font-weight:700;color:var(--
 .tt .ttt{font-weight:700;margin-bottom:3px;font-size:12.5px}
 .tt .ttr{display:flex;justify-content:space-between;gap:14px;color:#D5DAD9}
 .tt .ttr b{color:#fff;font-variant-numeric:tabular-nums}
+.tt.info{max-width:320px;pointer-events:none}
+.infoi{
+  display:inline-grid;place-items:center;width:16px;height:16px;flex:0 0 auto;
+  border-radius:50%;border:1.4px solid var(--ink-3);color:var(--ink-3);
+  font-family:var(--serif);font-style:italic;font-weight:700;font-size:11px;line-height:1;
+  cursor:help;user-select:none;vertical-align:middle;margin-inline-start:7px;
+  transition:color .12s,border-color .12s;position:relative;top:-1px;
+}
+.infoi:hover{color:var(--petrol);border-color:var(--petrol)}
+h1 .infoi{width:18px;height:18px;font-size:12px}
+.btitle .infoi,.ftitle .infoi{top:0}
 
 /* ---------- About ---------- */
 .about{max-width:800px}
-.about .kicker{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--rose);font-weight:700;margin:0 0 10px}
+.about .kicker{
+  font-size:12.5px;font-weight:600;letter-spacing:.01em;line-height:1.6;
+  color:var(--petrol-d);background:var(--petrol-l);
+  border:1px solid rgba(14,92,85,.16);border-inline-start:3px solid var(--petrol);
+  border-radius:9px;padding:11px 15px;margin:0 0 20px;
+}
 .about .lead{font-family:var(--serif);font-size:18.5px;font-weight:440;font-style:italic;line-height:1.55;color:var(--petrol-d);margin:0 0 22px;padding-bottom:16px;border-bottom:1px solid var(--line-2)}
 .about h2{font-size:16.5px;margin:30px 0 11px;display:flex;align-items:center;gap:9px;color:var(--ink);letter-spacing:-.005em}
 .about h2::before{content:"";width:9px;height:9px;border-radius:2.5px;background:var(--spectrum);flex:0 0 auto}
@@ -261,6 +278,8 @@ table.heat .toth,table.heat td.tot{font-size:11.5px;font-weight:700;color:var(--
 .refs .rl{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-3);font-weight:700;margin-bottom:9px}
 .refs ol{margin:0;padding-inline-start:19px}
 .refs li{margin-bottom:7px}
+.about ol{margin:0 0 12px;padding-inline-start:24px;color:var(--ink);font-size:13.5px;line-height:1.6}
+.about ol li{margin-bottom:9px}
 .about ul{margin:0 0 12px;padding-inline-start:20px;color:var(--ink);font-size:13.5px;line-height:1.6}
 .about li{margin-bottom:5px}
 .cite{
@@ -389,9 +408,12 @@ table.heat .toth,table.heat td.tot{font-size:11.5px;font-weight:700;color:var(--
       <div class="ctrls">
         <div class="field">
           <label data-i="bars_mode">Sayım</label>
+          <div style="display:flex;align-items:center;gap:2px">
           <div class="segbtns" id="barMode">
             <button data-m="primary" class="active" data-i="bars_primary">Yalnız birincil</button>
             <button data-m="both" data-i="bars_both">Birincil + ikincil</button>
+          </div>
+          <span class="infoi" data-ik="info_prisec" tabindex="0" role="note">i</span>
           </div>
         </div>
       </div>
@@ -489,7 +511,8 @@ const T = {
     map_p:"Örgütler, faaliyet gösterdikleri illerin bağlı olduğu 26 İBBS Düzey 2 (NUTS-2) bölgesine göre gruplanır. İdeoloji, örgüt tipi ve eşitsizlik ekseni için gösterilen değer, o niteliğe (birincil ya da ikincil) sahip örgütlerin bölgedeki toplam örgüte oranıdır.",
     map_dim:"Gösterilen katman", map_cat:"Kategori",
     bars_h:"Parametre dağılımları",
-    bars_p:"Seçili örgüt kümesinde her bir niteliğin dağılımı. İkincil değerleri de saymak için aşağıdaki düğmeyi kullanın; bu durumda bir örgüt hem birincil hem ikincil niteliğiyle sayılabilir.",
+    info_prisec:"Birincil değerler örgütün temel odak noktasını gösterir. İkincil değerler ise ikili yapıya sahip örgütlerdeki ikinci odak noktasını ifade eder.",
+    bars_p:"Seçili örgüt kümesinde her bir niteliğin dağılımı. İkincil değerleri de saymak için aşağıdaki düğmeyi kullanın. Bu durumda bir örgüt hem birincil hem ikincil niteliğiyle sayılabilir.",
     bars_mode:"Sayım", bars_primary:"Yalnız birincil", bars_both:"Birincil + ikincil",
     cross_h:"Çapraz analiz",
     cross_p:"İki nitelik arasındaki örtüşme. Her hücre, satır ve sütun kategorilerinin ikisine birden (birincil ya da ikincil olarak) sahip örgüt sayısını gösterir. Renklendirme sayıma ya da satır/sütun içi yüzdeye göre yapılabilir.",
@@ -503,7 +526,7 @@ const T = {
     none:"Eksen yok", share_of:"payı",
     bars_org:"Örgüt tipi", bars_ideo:"İdeoloji", bars_scope:"Hareket kapsamı", bars_axis:"Eşitsizlik ekseni",
     of_shown:"seçili kümenin", heat_none:"Yok",
-    heat_note:"Hücre değerleri örtüşme sayılarıdır; birincil ve ikincil etiketler birlikte alınır, bu yüzden satır/sütun toplamları örgüt sayısını aşabilir.",
+    heat_note:"Hücre değerleri örtüşme sayılarıdır. Birincil ve ikincil etiketler birlikte alındığı için satır ve sütun toplamları örgüt sayısını aşabilir.",
     map_pdim:"gösterge", noloc:"konumsuz"
   },
   en:{
@@ -515,6 +538,7 @@ const T = {
     map_p:"Organizations are grouped into the 26 NUTS-2 (statistical) regions to which their provinces belong. For ideology, organizational type and inequality axis, the value shown is the share of organizations holding that attribute (primary or secondary) among all organizations in the region.",
     map_dim:"Displayed layer", map_cat:"Category",
     bars_h:"Parameter distributions",
+    info_prisec:"Primary values indicate an organization's main focus; secondary values denote the second focus in organizations with a dual profile.",
     bars_p:"Distribution of each attribute across the selected set of organizations. Use the toggle below to also count secondary values; an organization can then be counted under both its primary and secondary attribute.",
     bars_mode:"Counting", bars_primary:"Primary only", bars_both:"Primary + secondary",
     cross_h:"Cross analysis",
@@ -541,6 +565,7 @@ const T = {
     map_p:"Rêxistin li gorî 26 herêmên asta 2 (NUTS-2) yên statîstîkî ku parêzgehên wan girêdayî ne, kom dibin. Ji bo îdeolojî, cureyê rêxistinê û tewera newekheviyê, nirxa ku tê nîşandan rêjeya rêxistinên xwedan wê taybetmendiyê (yekem an duyem) di nav hemû rêxistinên herêmê de ye.",
     map_dim:"Qata nîşandayî", map_cat:"Kategorî",
     bars_h:"Belavbûna parametreyan",
+    info_prisec:"Nirxên yekem xala giraniyê ya bingehîn a rêxistinê nîşan didin; nirxên duyem jî di rêxistinên xwedî avahiya ducarî de xala giraniyê ya duyem îfade dikin.",
     bars_p:"Belavbûna her taybetmendiyê di nav koma rêxistinên hilbijartî de. Ji bo hejmartina nirxên duyem jî, bişkoja jêrîn bikar bîne; hingê rêxistinek dikare hem bi taybetmendiya xwe ya yekem hem jî ya duyem were hejmartin.",
     bars_mode:"Hejmartin", bars_primary:"Tenê yekem", bars_both:"Yekem + duyem",
     cross_h:"Analîza xaçparêz",
@@ -567,6 +592,7 @@ const T = {
     map_p:"تُجمَّع المنظمات ضمن 26 إقليماً إحصائياً من المستوى الثاني (NUTS-2) التي تنتمي إليها محافظاتها. بالنسبة للأيديولوجيا ونوع المنظمة ومحور اللامساواة، تمثّل القيمة المعروضة نسبة المنظمات التي تحمل تلك السمة (كأساسية أو ثانوية) إلى مجموع المنظمات في الإقليم.",
     map_dim:"الطبقة المعروضة", map_cat:"الفئة",
     bars_h:"توزيعات المتغيّرات",
+    info_prisec:"تشير القيم الأساسية إلى نقطة التركيز الرئيسية للمنظمة؛ أما القيم الثانوية فتعبّر عن نقطة التركيز الثانية لدى المنظمات ذات البنية المزدوجة.",
     bars_p:"توزيع كل سمة ضمن مجموعة المنظمات المحدّدة. استخدم المفتاح أدناه لاحتساب القيم الثانوية أيضاً؛ عندئذ يمكن احتساب المنظمة ضمن سمتها الأساسية والثانوية معاً.",
     bars_mode:"الاحتساب", bars_primary:"الأساسية فقط", bars_both:"الأساسية + الثانوية",
     cross_h:"التحليل المتقاطع",
@@ -987,7 +1013,7 @@ function buildFilters(){
     const body=wrap.querySelector('.fbody');
     host.appendChild(wrap);
     const head=wrap.querySelector('.fhead');
-    head.addEventListener('click',()=>wrap.classList.toggle('collapsed'));
+    head.addEventListener('click',e=>{ if(e.target.closest('.infoi')) return; wrap.classList.toggle('collapsed'); });
     head.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();wrap.classList.toggle('collapsed');}});
     renderFilterBody(g,body);
   });
@@ -1083,6 +1109,29 @@ function showTip(ev,html){
 }
 function hideTip(){ TT.style.opacity='0'; }
 
+/* info popovers (ⓘ) */
+function showInfo(ev,el){
+  TT.classList.add('info');
+  showTip(ev, t(el.dataset.ik));
+}
+function hideInfo(){ TT.classList.remove('info'); hideTip(); }
+document.addEventListener('mouseover',e=>{
+  const el=e.target.closest('.infoi'); if(el) showInfo(e,el);
+});
+document.addEventListener('mouseout',e=>{
+  if(e.target.closest('.infoi')) hideInfo();
+});
+document.addEventListener('click',e=>{
+  const el=e.target.closest('.infoi');
+  if(el){ e.stopPropagation(); showInfo(e,el); }
+  else if(TT.classList.contains('info')) hideInfo();
+});
+document.addEventListener('focusin',e=>{
+  const el=e.target.closest('.infoi');
+  if(el){ const r=el.getBoundingClientRect(); showInfo({clientX:r.left+r.width/2,clientY:r.bottom},el); }
+});
+document.addEventListener('focusout',e=>{ if(e.target.closest('.infoi')) hideInfo(); });
+
 /* ============================================================
    Controls wiring
    ============================================================ */
@@ -1144,15 +1193,22 @@ const ABOUT={
   <h2>Kavramsal çerçeve</h2>
   <p>SOMOS, toplumsal hareket örgütü kavramını Zald ve Ash'in (1966) öncü çalışmasından ve McCarthy ile Zald'ın (1973) tanımından hareketle işlevselleştirir. Buna göre bir THÖ, tabandan gelen bir girişimle ortaya çıkan, ilkeli bir çerçeveye dayalı taleplerle mevcut otorite yapılarına karşı kamusal iddialar öne süren ve kolektif eylemi zaman içinde sürdüren örgütlü bir oluşumdur.</p>
   <h2>Veri ve yöntem</h2>
-  <p>SOMOS, Politus projesinin organizatör tespiti iş akışı üzerine inşa edilmiştir. Politus, 2022 yılında Türkiye'de en çok takip edilen 100 hesabın takipçileriyle çalışmalarına başlamış, takipçi ve ağ bağlantılarını haritalandırarak yaklaşık 55 milyon kullanıcılık bir aday havuzu oluşturmuştur (Yörük vd. 2025; Kına vd. 2024). Sistematik temizleme adımlarının ardından 6.682.284 benzersiz kullanıcıdan oluşan geniş bir havuz elde edilmiştir. Organizatör elemesinin ardından bu havuzdan 148.033 hesap kalmıştır. SOMOS projesi, tekrarlı biçimde toplanan ve teyit edilen bu veriyi kullanarak nihai veri setini oluşturan 12.753 THÖ'ye ulaşmış ve bu örgütleri ilgili karakteristiklerine göre tasnif etmiştir. SOMOS'un yaptığı sınıflandırmaların neredeyse tamamı, elle etiketlenmiş altın standart verilerle doğrulanmış büyük dil modelleri tarafından gerçekleştirilmiştir.</p>
+  <p>SOMOS, Politus projesinin organizatör tespiti iş akışı üzerine inşa edilmiştir. Politus, 2022 yılında Türkiye'de en çok takip edilen 100 hesabın takipçileriyle çalışmalarına başlamış, takipçi ve ağ bağlantılarını haritalandırarak yaklaşık 55 milyon kullanıcılık bir aday havuzu oluşturmuştur (Yörük vd. 2025; Kına vd. 2024). Sistematik temizleme adımlarının ardından 6.682.284 benzersiz kullanıcıdan oluşan geniş bir havuz elde edilmiş, organizatör elemesinin ardından bu havuzdan 148.033 hesap kalmıştır. SOMOS projesi, tekrarlı biçimde toplanan ve teyit edilen bu veriyi kullanarak nihai veri setini oluşturan 12.753 THÖ'ye ulaşmış ve bu örgütleri ilgili karakteristiklerine göre tasnif etmiştir. SOMOS'un yaptığı sınıflandırmaların neredeyse tamamı, elle etiketlenmiş altın standart verilerle doğrulanmış büyük dil modelleri tarafından gerçekleştirilmiştir.</p>
   <h2>Değişkenler ve etiketleme</h2>
-  <p>Örgütler beş boyutta nitelendi; örgütsel biçim, ideoloji, hareket kapsamı, eşitsizlik ekseni ve coğrafi konum. Örgütsel biçim modülü hesapları sekiz kategoriye ayırdı (işçi sendikası, meslek örgütü, parti, vakıf, dernek, öğrenci/gençlik örgütü, yurttaş kolektifi, platform/çatı örgüt) ve doğrulama örnekleminde %100 doğruluğa ulaşıldı. İdeoloji sınıflaması Tanıl Bora'nın <em>Cereyanlar</em> kitabında geliştirdiği çerçeveden esinlendi ve %86,2 doğrulukla çalıştırıldı; eşitsizlik eksenleri Sylvia Walby'nin (2007) sınıf, etnisite, toplumsal cinsiyet ve ulus ayrımına dayandı ve %94 doğruluk oranıyla çalıştırıldı. Hareket kapsamı modülü örgütleri programatik, tematik ve tek talepli olmak üzere üç kategoriye ayırdı (%85 doğruluk). Her modülde birincil etikete ek olarak, güçlü bir ikili yapı bulunduğunda ikincil bir etiket de atanabildi. Etiketler tamamen örgütlerin kamusal profillerinden çıkarıldı ve çevrimiçi platformlarda örgütler tarafından yansıtılan ideolojik yönelime dayandı.</p>
+  <p>Örgütler örgütsel biçim, ideoloji, hareket kapsamı, eşitsizlik ekseni ve coğrafi konum olmak üzere beş boyutta nitelendi.</p>
+  <ol type="a">
+  <li><b>Örgütsel biçim</b> modülü mevcut THÖ'leri sekiz kategoriye ayırıyor (sendika, meslek örgütü, parti, vakıf, dernek, öğrenci/gençlik örgütü, yurttaş kolektifi, platform/çatı örgüt). Bu modülün doğrulama örnekleminde %100 doğruluğa ulaşıldı.</li>
+  <li><b>İdeoloji</b> sınıflaması için Tanıl Bora'nın <em>Cereyanlar</em> kitabında geliştirdiği çerçeveden esinlenildi. Bora'nın çerçevesi eldeki veriye uygun şekilde revize edildi. Modül %86,2 doğrulukla çalışıyor.</li>
+  <li><b>Eşitsizlik eksenleri</b> Sylvia Walby'nin (2007) sınıf, etnisite, toplumsal cinsiyet ve ulus ayrımına işaret ediyor. Bu modül %94 doğruluk oranıyla çalışıyor. Söz konusu toplumsal eşitsizlik zeminlerinden herhangi birinde dezavantajlı gruplar lehine faaliyet yürütmeyen örgütler için "eksen yok" seçeneği tercih edildi.</li>
+  <li><b>Hareket kapsamı</b> modülü örgütleri programatik, tematik ve tek talepli olmak üzere üç kategoriye ayırıyor (%85 doğruluk). Programatik örgütler toplumu, ekonomiyi veya siyasal sistemi bütünlüklü bir program doğrultusunda dönüştürmeyi hedefler. Tematik örgütler emek, kadın, Kürt hareketi veya ekoloji gibi belirli bir mücadele alanında uzun vadeli yapısal değişim için çalışır. Tek talepli örgütler ise belirli bir projenin durdurulması veya tek bir yasanın çıkarılması gibi somut ve ölçülebilir bir talep etrafında kurulur, talep kazanıldığında ya da kaybedildiğinde işlevleri sona erer.</li>
+  </ol>
+  <p>İdeoloji, örgüt tipi ve eşitsizlik modüllerinde birincil etikete ek olarak, güçlü bir ikili yapı bulunduğunda ikincil bir etiket daha atandı. Etiketler tamamen örgütlerin kamusal profillerinden çıkarıldı. Çevrimiçi platformlarda örgütler tarafından yansıtılan çerçeve baz alındı.</p>
   <h2>Harita ve bölgeler</h2>
-  <p>Konum bilgisi hesap adı ve açıklama alanlarından il ve ilçe düzeyinde çıkarılmış, ardından 26 İBBS Düzey 2 (NUTS-2) bölgesine toplulaştırılmıştır; bu modülün test örneklemi tam doğrulukla değerlendirilmiştir. Birden çok ilde etkin örgütler her ilgili bölgede sayılır; bu nedenle bölge toplamları örgüt sayısını aşabilir. İdeoloji, örgüt tipi ve eşitsizlik ekseni katmanlarında bölge değeri, ilgili niteliğe (birincil ya da ikincil) sahip örgütlerin o bölgedeki toplam örgüte oranıdır.</p>
+  <p>Konum bilgisi hesap adı ve açıklama alanlarından il ve ilçe düzeyinde çıkarılmış, ardından 26 İBBS Düzey 2 (NUTS-2) bölgesine toplulaştırılmıştır. Bu modülün test örneklemi tam doğrulukla değerlendirilmiştir. Birden çok ilde etkin olan örgütler ilgili her bölgede sayılır, bu nedenle bölge toplamları örgüt sayısını aşabilir. İdeoloji, örgüt tipi ve eşitsizlik ekseni katmanlarında bölge değeri, ilgili niteliğe (birincil ya da ikincil) sahip örgütlerin o bölgedeki toplam örgüte oranıdır.</p>
   <h2>Dışsal geçerlilik</h2>
-  <p>Veri etiketleme süreçlerinde çok sayıda doğrulama çalışması yapılmış ve modellerin başarımı en üst düzeye çıkarılmış olmasına karşın, SOMOS'un kapsayıcılığı iki bağımsız dış kaynakla da sınanmıştır. İlk sınama, İçişleri Bakanlığı Sivil Toplumla İlişkiler Genel Müdürlüğü'nün (STGM) resmi sendika sicilini temel alır; verisetindeki sendikalar, üyeliği bin ve üzerinde olan 138 büyük sendikanın %78,3'ünü ve bu sendikaların toplam üyeliğinin %96,4'ünü kapsar, Türkiye genelinde sendikalı nüfusun ise %89,1'ini temsil eder. İl düzeyinde sendika yoğunluğu ile resmi kayıtlar arasındaki korelasyon oldukça güçlüdür (Pearson r = 0,932; 81 il). İkinci sınama, verisetindeki 12.753 hesabın tüm tweet geçmişini bir BERT sınıflandırıcısıyla (%82 makro F1) protesto ilişkisi bakımından değerlendirir; örgütlerin %97,09'u en az bir protesto ilişkili tweet paylaşmış, ortanca örgüt ise toplam 243 tweetinin 70'inde protesto ilişkili içerik üretmiştir.</p>
+  <p>Veri etiketleme süreçlerinde çok sayıda doğrulama çalışması yapılmış ve modellerin başarımı en üst düzeye çıkarılmış olmasına karşın, SOMOS'un kapsayıcılığı iki bağımsız dış kaynakla da sınanmıştır. İlk sınama, İçişleri Bakanlığı Sivil Toplumla İlişkiler Genel Müdürlüğü'nün (STGM) resmi sendika sicilini temel alır. Veri setindeki sendikalar, üyeliği bin ve üzerinde olan 138 büyük sendikanın %78,3'ünü ve bu sendikaların toplam üyeliğinin %96,4'ünü kapsar. Bu oran Türkiye genelinde sendikalı nüfusun %89,1'ine karşılık gelir. İl düzeyinde sendika yoğunluğu ile resmi kayıtlar arasındaki korelasyon oldukça güçlüdür (Pearson r = 0,932, 81 il). İkinci sınama, veri setindeki 12.753 hesabın tüm tweet geçmişini bir BERT sınıflandırıcısıyla (%82 makro F1) protesto ilişkisi bakımından değerlendirir. Örgütlerin %97,09'u en az bir protesto ilişkili tweet paylaşmıştır. Ortanca örgüt ise toplam 243 tweetinin 70'inde protesto ilişkili içerik üretmiştir.</p>
   <h2>Eksik veriler</h2>
-  <p>Veri seti, doğası gereği eksik değerler içerir. Örgütlerin yaklaşık %34'ü (4.332 hesap) için güvenilir bir konum çıkarılamamıştır; bu örgütler haritada yer almaz ama dağılım ve çapraz çözümlemelerde bulunur. Örgütlerin %52'si için belirgin bir eşitsizlik ekseni saptanmamıştır ("Eksen yok"); bu payın bir kısmı meta veriye dayalı sınıflandırmanın sınırlarını yansıtırken bir kısmı da birçok THÖ'nün taleplerini açıkça bir eşitsizlik çerçevesi etrafında kurmadığına işaret eder. İkincil ideoloji, örgüt tipi ve eksen etiketleri yalnızca güçlü ikili yapıların bulunduğu durumlarda atanmıştır.</p>
+  <p>Veri seti, doğası gereği eksik değerler içerir. Örgütlerin yaklaşık %34'ü (4.332 hesap) için güvenilir bir konum çıkarılamamıştır. Bu örgütler haritada yer almaz ama dağılım ve çapraz çözümlemelerde bulunur. Örgütlerin %52'si için belirgin bir eşitsizlik ekseni saptanmamıştır ("Eksen yok"). Bu payın bir kısmı meta veriye dayalı sınıflandırmanın sınırlarını yansıtırken bir kısmı da birçok THÖ'nün taleplerini açıkça bir eşitsizlik çerçevesi etrafında kurmadığına işaret eder. İkincil ideoloji, örgüt tipi ve eksen etiketleri yalnızca güçlü ikili yapıların bulunduğu durumlarda atanmıştır.</p>
   <p>Veri setinin kavramsal çerçevesi, doğrulama sonuçları ve bulguların ayrıntılı dökümü, ilerleyen süreçlerde yayınlanacak akademik makalelerde detaylıca paylaşılacaktır.</p>`,
   en:`<p class="kicker">This dashboard was produced by the Movement and Action Research Collective (Hareket ve Eylem Araştırmaları Kolektifi, Her-Eylem) using the SOMOS (Social Movements and Organized Struggle) dataset.</p>
   <p class="lead">SOMOS is a large-scale dataset built on a theoretical approach and computational methods, covering 12,753 social movement organizations (SMOs) active on Turkish Twitter/X. To work around blocks and suspensions on the Twitter platform, the data was collected repeatedly at different points in time, and duplicate accounts were removed to improve accuracy. Unlike classic keyword-search approaches, SOMOS builds the Turkish social movement universe holistically, by focusing on organized actors. The social movement organizations identified through a chained, carefully validated series of large language model (LLM) filters were fully anonymized before being brought onto this platform.</p>
@@ -1161,7 +1217,14 @@ const ABOUT={
   <h2>Data and method</h2>
   <p>SOMOS is built on the organizer-detection workflow of the Politus project. Starting in 2022 from the followers of the 100 most-followed accounts in Turkey, Politus mapped follower and network connections into a candidate pool of roughly 55 million users (Yörük et al. 2025; Kına et al. 2024). Systematic cleaning steps then yielded a large corpus of 6,682,284 unique users. After organizer-level filtering, 148,033 accounts remained in this pool. Using this repeatedly collected and verified data, the SOMOS project arrived at the final dataset of 12,753 SMOs and classified them along the relevant characteristics. Nearly all of SOMOS's classifications were carried out by large language models that had themselves been validated against manually labeled, gold-standard data.</p>
   <h2>Variables and labeling</h2>
-  <p>Organizations were characterized across five dimensions: organizational form, ideology, movement scope, inequality axis, and geographic location. The organizational-type module sorted accounts into eight categories (labor union, professional organization, party, foundation, association, student/youth organization, citizen collective, platform/umbrella) and reached 100% accuracy on the validation sample. The ideology scheme drew on the framework Tanıl Bora develops in <em>Cereyanlar</em> and ran at 86.2% accuracy; the inequality axes followed Sylvia Walby's (2007) distinction between class, ethnicity, gender and nation and ran at 94% accuracy. The movement-scope module classified organizations as programmatic, thematic, or single-demand (85% accuracy). In each module, a secondary label could also be assigned alongside the primary one where a strong dual structure was present. Labels were drawn entirely from organizations' public profiles and reflect the ideological orientation organizations project on online platforms.</p>
+  <p>Organizations were characterized across five dimensions: organizational form, ideology, movement scope, inequality axis, and geographic location.</p>
+  <ol type="a">
+  <li>The <b>organizational form</b> module sorts the SMOs into eight categories (labor union, professional organization, party, foundation, association, student/youth organization, citizen collective, platform/umbrella). The module reached 100% accuracy on the validation sample.</li>
+  <li>The <b>ideology</b> scheme was inspired by the framework Tanıl Bora develops in <em>Cereyanlar</em>, revised to fit the data at hand. The module runs at 86.2% accuracy.</li>
+  <li>The <b>inequality axes</b> point to Sylvia Walby's (2007) distinction between class, ethnicity, gender and nation. The module runs at 94% accuracy. Organizations that do not act in favor of disadvantaged groups on any of these grounds of social inequality were classified under the "no axis" option.</li>
+  <li>The <b>movement scope</b> module classifies organizations into three categories, programmatic, thematic and single-demand (85% accuracy). Programmatic organizations aim to transform society, the economy or the political system as a whole through a comprehensive programme. Thematic organizations pursue long-term structural change within a specific struggle domain such as labor, women's rights, the Kurdish movement or ecology. Single-demand organizations are built around one concrete and measurable demand, such as stopping a specific project or passing a single law, and their purpose is fulfilled once that demand is won or lost.</li>
+  </ol>
+  <p>In the ideology, organizational type and inequality modules, a secondary label was assigned alongside the primary one where a strong dual structure was present. Labels were drawn entirely from organizations' public profiles, based on the frame organizations project on online platforms.</p>
   <h2>Map and regions</h2>
   <p>Location is extracted from the name and description fields at the province and district level, then aggregated into the 26 NUTS-2 statistical regions; this module's test-sample outputs were fully verified as correct. Organizations active in several provinces are counted in each relevant region, so regional totals can exceed the number of organizations. On the ideology, organizational-type and inequality-axis layers, a region's value is the share of organizations holding that attribute (primary or secondary) among all organizations in the region.</p>
   <h2>External validation</h2>
@@ -1176,7 +1239,14 @@ const ABOUT={
   <h2>Dane û rêbaz</h2>
   <p>SOMOS li ser bingeha rêbaza tespîtkirina organîzatoran a projeya Politus hatiye avakirin. Di sala 2022an de, Politus bi şopînerên 100 hesabên herî bişopandin ên Tirkiyeyê dest bi xebatê kir, girêdanên şopîner û tor nexşandin û berhevokek qasî 55 mîlyon bikarhêner çêkir (Yörük hwd. 2025; Kına hwd. 2024). Paşê gavên paqijkirinê yên sîstematîk korpusek mezin a ji 6.682.284 bikarhênerên yekta çêkirin. Piştî fîltera organîzatoran, 148.033 hesab di vê berhevokê de man. Bi karanîna vê daneya ku bi awayekî dubarekirî hatiye berhevkirin û rastkirin, projeya SOMOS gihîşt daneheqa dawî ya 12.753 RTCyan û ev rêxistin li gorî taybetmendiyên têkildar dabeş kirin. Hema hema hemû dabeşkirinên SOMOS ji aliyê modelên ziman ên mezin ve hatine kirin, ku bi xwe li gorî daneyên standarda zêrîn ên bi dest hatine etîketkirin hatine rastkirin.</p>
   <h2>Guherbar û etîketkirin</h2>
-  <p>Rêxistin di pênc pîvanan de hatin binavkirin; forma rêxistinî, îdeolojî, berfirehiya tevgerê, tewera newekheviyê û cîhê erdnîgarî. Modula forma rêxistinî hesab di heşt kategoriyan de dabeş kirin (sendîkaya kar, rêxistina pîşeyî, partî, weqf, komele, rêxistina xwendekar/ciwanan, kolektîfa welatiyan, platform/sîwan) û di nimûneya rastkirinê de gihîşt %100 rastî. Skema îdeolojiyê ji çarçoveya <em>Cereyanlar</em> ya ku Tanıl Bora pêşxistiye tê îlhamgirtin û bi %86,2 rastî hate xebitandin; tewerên newekheviyê li gorî cudahiya Sylvia Walby (2007) di navbera çîn, etnîsîte, zayenda civakî û neteweyê de hate xebitandin û bi %94 rastî hate diyarkirin. Modula berfirehiya tevgerê rêxistin di sê kategoriyan de dabeş kirin, bername-bingeh, mijar-bingeh û daxwaz-yek (%85 rastî). Di her modulê de, li gel etîketa bingehîn, li ku derê pêwendiyek dualî ya xurt hebûya, etîketek duyemîn jî hate dayîn. Etîket bi tevahî ji profîlên giştî yên rêxistinan hatin derxistin û li gorî rengê îdeolojîk ê ku rêxistin li ser platformên serhêl pêşkêş dikin, hatin diyarkirin.</p>
+  <p>Rêxistin di pênc pîvanan de hatin binavkirin; forma rêxistinî, îdeolojî, berfirehiya tevgerê, tewera newekheviyê û cîhê erdnîgarî.</p>
+  <ol type="a">
+  <li>Modula <b>forma rêxistinî</b> RTCyên heyî di heşt kategoriyan de dabeş dike (sendîka, rêxistina pîşeyî, partî, weqf, komele, rêxistina xwendekar/ciwanan, kolektîfa welatiyan, platform/sîwan). Di nimûneya rastkirinê ya vê modulê de %100 rastî hate bidestxistin.</li>
+  <li>Ji bo senifandina <b>îdeolojiyê</b> ji çarçoveya ku Tanıl Bora di pirtûka xwe <em>Cereyanlar</em> de pêşxistiye îlham hate girtin. Çarçoveya Bora li gorî daneyên heyî hate nûvekirin. Modul bi %86,2 rastî dixebite.</li>
+  <li><b>Tewerên newekheviyê</b> cudahiya Sylvia Walby (2007) ya di navbera çîn, etnîsîte, zayenda civakî û neteweyê de nîşan didin. Ev modul bi %94 rastî dixebite. Ji bo rêxistinên ku li ser tu yek ji van zemînên newekheviya civakî di berjewendiya komên bêpar de xebatê nakin, vebijarka "bê tewer" hate tercîhkirin.</li>
+  <li>Modula <b>berfirehiya tevgerê</b> rêxistinan di sê kategoriyan de dabeş dike, bernameyî, mijarî û daxwaza yekane (%85 rastî). Rêxistinên bernameyî armanc dikin ku civak, aborî an pergala siyasî bi tevahî li gorî bernameyeke gişgir biguherînin. Rêxistinên mijarî di qadeke têkoşînê ya diyar de, wek ked, jin, tevgera kurdî an ekolojî, ji bo guherîna avahîsazî ya demdirêj dixebitin. Rêxistinên daxwaza yekane li dora daxwazeke şênber û pîvbar ava dibin, wek rawestandina projeyeke diyar an derxistina qanûneke tenê, û dema ku daxwaz bi ser dikeve an têk diçe erka wan diqede.</li>
+  </ol>
+  <p>Di modulên îdeolojî, cureyê rêxistinê û newekheviyê de, li gel etîketa yekem, dema avahiyeke ducarî ya xurt hebû etîketeke duyem jî hate dayîn. Etîket bi tevahî ji profîlên giştî yên rêxistinan hatin derxistin. Çarçoveya ku rêxistin li ser platformên serhêl nîşan didin bingeh hate girtin.</p>
   <h2>Nexşe û herêm</h2>
   <p>Agahiya cî ji qadên nav û daxuyaniyê di asta parêzgeh û navçeyê de tê derxistin, paşê di 26 herêmên statîstîkî yên NUTS-2 de tê kombûn; encamên vê modulê bi tevahî hatine rastkirin. Rêxistinên ku li gelek parêzgehan çalak in di her herêma têkildar de têne hejmartin, loma dibe ku komên herêmî ji hejmara rêxistinan zêdetir bin.</p>
   <h2>Rastbûna derveyî</h2>
@@ -1191,7 +1261,14 @@ const ABOUT={
   <h2>البيانات والمنهجية</h2>
   <p>بُنيت SOMOS على مسار الكشف عن المنظّمين الخاص بمشروع Politus. انطلاقاً من متابعي مئة الحسابات الأكثر متابعة في تركيا عام 2022، رسم Politus روابط المتابعة والشبكة ليبني مجموعة مرشحة من نحو 55 مليون مستخدم (يورك وآخرون 2025؛ كينا وآخرون 2024). ثم أنتجت خطوات تنقية منهجية مجمّعاً نصياً كبيراً من 6٬682٬284 مستخدماً فريداً. وبعد تصفية المنظّمين، تبقّى 148٬033 حساباً ضمن هذه المجموعة. وباستخدام هذه البيانات التي جُمعت وتحقّق منها مراراً، توصّل مشروع SOMOS إلى قاعدة البيانات النهائية المؤلفة من 12٬753 منظمة، وصنّفها وفق الخصائص ذات الصلة. وقد أنجزت نماذج اللغة الكبيرة، التي تحقّقت هي نفسها من صحتها مقابل بيانات موسومة يدوياً معيارية، ما يقارب جميع عمليات التصنيف في SOMOS.</p>
   <h2>المتغيرات والترميز</h2>
-  <p>وُصفت المنظمات عبر خمسة أبعاد: الشكل التنظيمي، والأيديولوجيا، ونطاق الحركة، ومحور اللامساواة، والموقع الجغرافي. صنّفت وحدة الشكل التنظيمي الحسابات ضمن ثماني فئات (نقابة عمالية، منظمة مهنية، حزب، مؤسسة، جمعية، منظمة طلابية/شبابية، تجمع مواطنين، منصة/مظلة) وحققت دقة 100% على عينة التحقق. استند تصنيف الأيديولوجيا إلى الإطار الذي طوّره تانيل بورا في كتابه <em>Cereyanlar</em> وحقق دقة 86.2%؛ واتبعت محاور اللامساواة تمييز سيلفيا والبي (2007) بين الطبقة والإثنية والنوع الاجتماعي والأمة، وحُدِّدت بدقة 94%. صنّفت وحدة نطاق الحركة المنظمات إلى برامجية أو موضوعية أو أحادية المطلب (دقة 85%). وفي كل وحدة، أمكن إسناد تسمية ثانوية إلى جانب التسمية الأساسية حيثما وُجدت بنية مزدوجة قوية. استُنتجت التسميات بالكامل من الملفات العامة للمنظمات وعكست التوجّه الأيديولوجي الذي تعرضه المنظمات على المنصات الإلكترونية.</p>
+  <p>وُصفت المنظمات عبر خمسة أبعاد: الشكل التنظيمي، والأيديولوجيا، ونطاق الحركة، ومحور اللامساواة، والموقع الجغرافي.</p>
+  <ol type="a">
+  <li>تصنّف وحدة <b>الشكل التنظيمي</b> منظمات الحركات الاجتماعية الحالية ضمن ثماني فئات (نقابة، منظمة مهنية، حزب، مؤسسة، جمعية، منظمة طلابية/شبابية، تجمّع مواطنين، منصّة/مظلّة). وقد حققت هذه الوحدة دقة 100% على عينة التحقق.</li>
+  <li>استُلهم تصنيف <b>الأيديولوجيا</b> من الإطار الذي طوّره تانيل بورا في كتابه <em>Cereyanlar</em>، وقد رُوجع هذا الإطار بما يلائم البيانات المتاحة. تعمل الوحدة بدقة 86.2%.</li>
+  <li>تشير <b>محاور اللامساواة</b> إلى تمييز سيلفيا والبي (2007) بين الطبقة والإثنية والنوع الاجتماعي والأمة. تعمل هذه الوحدة بدقة 94%. أما المنظمات التي لا تنشط لصالح الفئات المحرومة على أيٍّ من أرضيات اللامساواة الاجتماعية هذه فقد صُنّفت ضمن خيار "بلا محور".</li>
+  <li>تصنّف وحدة <b>نطاق الحركة</b> المنظمات إلى ثلاث فئات، برنامجية وموضوعية وأحادية المطلب (دقة 85%). تهدف المنظمات البرنامجية إلى تحويل المجتمع أو الاقتصاد أو النظام السياسي بأكمله وفق برنامج شامل. وتسعى المنظمات الموضوعية إلى تغيير بنيوي طويل المدى ضمن مجال نضالي محدّد كالعمل أو حقوق المرأة أو الحركة الكردية أو البيئة. أما منظمات المطلب الواحد فتُبنى حول مطلب ملموس وقابل للقياس، كإيقاف مشروع بعينه أو إقرار قانون واحد، وينتهي دورها متى تحقق ذلك المطلب أو خُسر.</li>
+  </ol>
+  <p>في وحدات الأيديولوجيا ونوع المنظمة واللامساواة، أُسندت تسمية ثانوية إلى جانب التسمية الأساسية حيثما وُجدت بنية مزدوجة قوية. استُنتجت التسميات بالكامل من الملفات العامة للمنظمات، واعتُمد الإطار الذي تعرضه المنظمات على المنصات الإلكترونية.</p>
   <h2>الخريطة والأقاليم</h2>
   <p>يُستخرج الموقع من حقلي الاسم والوصف على مستوى المحافظة والمديرية، ثم يُجمَّع ضمن 26 إقليماً إحصائياً من مستوى NUTS-2؛ وقد جرى التحقق الكامل من مخرجات هذه الوحدة على عينة الاختبار. تُحتسَب المنظمات النشطة في عدة محافظات ضمن كل إقليم ذي صلة، لذا قد تتجاوز مجاميع الأقاليم عدد المنظمات. وفي طبقات الأيديولوجيا والشكل التنظيمي ومحور اللامساواة، تمثّل قيمة الإقليم نسبة المنظمات الحاملة لتلك السمة (أساسية أو ثانوية) من إجمالي المنظمات في الإقليم.</p>
   <h2>الصحة الخارجية</h2>
